@@ -1,0 +1,66 @@
+<!-- This main container waits for the destination data to be loaded from the JSON file -->
+<div *ngIf="destination$ | async as dest; else loading" class="bg-gray-50">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+    <!-- Header Section: Destination Name and Category -->
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900">{{ dest.name }}</h1>
+      <p class="mt-2 text-xl text-gray-600">{{ dest.category }}</p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Left Column: Main Image, Description, and Activities -->
+      <div class="md:col-span-2">
+        <img [src]="dest.imageUrl" [alt]="dest.name" class="w-full h-96 object-cover rounded-lg shadow-lg mb-8">
+        
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">About {{ dest.name }}</h2>
+        <p class="text-gray-700 leading-relaxed mb-8">{{ dest.description }}</p>
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Things to Do</h2>
+        <ul class="space-y-2">
+          <li *ngFor="let activity of dest.activities" class="flex items-start">
+            <svg class="h-6 w-6 text-teal-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span class="text-gray-700">{{ activity }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Trip Planner and Gallery -->
+      <div class="md:col-span-1">
+        <div class="sticky top-24">
+          <!-- Quick Info Box -->
+          <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Trip Planner</h3>
+            <div class="flex items-center text-gray-700">
+              <svg class="h-6 w-6 text-teal-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <div>
+                <p class="font-semibold">Best time to visit:</p>
+                <p>{{ dest.bestTimeToVisit }}</p>
+              </div>
+            </div>
+            <a routerLink="/booking" class="mt-6 block w-full bg-teal-600 text-white text-center font-bold py-3 px-4 rounded-lg shadow-md hover:bg-teal-700 transition-colors duration-300">
+              Book This Package
+            </a>
+          </div>
+          
+          <!-- Mini Gallery -->
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Gallery</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div *ngFor="let image of dest.gallery">
+              <img [src]="image" alt="Gallery image of {{ dest.name }}" class="w-full h-32 object-cover rounded-md shadow-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Template: Shown while the data is being fetched -->
+<ng-template #loading>
+  <div class="flex justify-center items-center h-screen">
+    <p class="text-lg text-gray-600">Loading destination details...</p>
+  </div>
+</ng-template>

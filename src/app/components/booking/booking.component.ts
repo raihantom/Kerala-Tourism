@@ -4,7 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-booking',
   imports: [],
   templateUrl: './booking.component.html',
-  styleUrl: './booking.component.css'
 })
 export class BookingComponent {
 

@@ -1,0 +1,30 @@
+<div>
+  <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create a new account</h2>
+</div>
+<!-- Signup Form -->
+<form class="mt-8 space-y-6" [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()">
+  <div class="rounded-md shadow-sm -space-y-px">
+    <div>
+      <input formControlName="fullName" type="text" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Full Name">
+    </div>
+    <div>
+      <input formControlName="email" type="email" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Email address">
+    </div>
+    <div>
+      <input formControlName="password" type="password" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Password">
+    </div>
+  </div>
+  <div>
+    <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
+      Create Account
+    </button>
+  </div>
+</form>
+<!-- Switch to Login -->
+<div class="text-center mt-4 text-sm">
+  <p>Already have an account? 
+    <a href="#" (click)="switchToLogin(); $event.preventDefault()" class="font-medium text-teal-600 hover:text-teal-500">
+      Sign in
+    </a>
+  </p>
+</div>

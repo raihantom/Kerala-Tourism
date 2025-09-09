@@ -1,8 +1,6 @@
-<!-- Main Nav Container -->
 <nav class="bg-gray-800 shadow-md w-full relative z-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
     
-    <!-- Left Side: Logo -->
     <div class="flex-shrink-0">
       <a routerLink="/" class="flex items-center">
         <img class="h-16 w-auto" src="assets/logo2.png" alt="Tourizio Logo">
@@ -10,41 +8,25 @@
       </a>
     </div>
 
-    <!-- Center: Animated Desktop Navigation (Hidden on mobile) -->
     <div class="hidden sm:flex nav-container">
       <div class="link-container">
-        <!-- Navigation Buttons -->
         <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="btn">Home</a>
-        <button (click)="toggleDropdown()" class="btn">Places to Go</button>
+        <a routerLink="/destinations" routerLinkActive="active-link" class="btn">Places to Go</a>
         <a routerLink="/booking" routerLinkActive="active-link" class="btn">Book a Tour</a>
         <a routerLink="/contact" routerLinkActive="active-link" class="btn">Contact</a>
-
-        
       </div>
-
-      <!-- Dropdown Panel (Positioned relative to the main nav) -->
-      @if (isDropdownOpen) {
-        <div class="origin-top-right absolute top-16 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-30">
-          <div class="py-1" role="menu" aria-orientation="vertical">
-            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Kerala</a>
-            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">Tamil Nadu</a>
-            <a routerLink="/destinations" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">All Destinations</a>
-          </div>
-        </div>
-      }
     </div>
 
-    <!-- Right side: Icons (Hidden on mobile) -->
     <div class="hidden sm:flex sm:items-center sm:space-x-4">
-      <button class="p-2 rounded-full text-gray-400 hover:text-white focus:outline-none">
+      <a routerLink="/search" class="p-2 rounded-full text-gray-400 hover:text-white focus:outline-none">
         <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-      </button>
+      </a>
       <button class="p-2 rounded-full text-gray-400 hover:text-white focus:outline-none">
         <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
       </button>
+      <a routerLink="/login" class="text-white bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
     </div>
 
-    <!-- Mobile Menu Button (Visible ONLY on mobile) -->
     <div class="-mr-2 flex items-center sm:hidden">
       <button (click)="toggleMobileMenu()" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
         <span class="sr-only">Open main menu</span>
@@ -55,10 +37,8 @@
         }
       </button>
     </div>
-
   </div>
 
-  <!-- Mobile Menu Panel (Visible ONLY on mobile when open) -->
   @if (isMobileMenuOpen) {
     <div class="sm:hidden" id="mobile-menu">
       <div class="px-2 pt-2 pb-3 space-y-1">
@@ -66,6 +46,7 @@
         <a routerLink="/destinations" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Places to Go</a>
         <a routerLink="/booking" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Book a Tour</a>
         <a routerLink="/contact" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+        <a routerLink="/login" class="bg-teal-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center mt-2">Login</a>
       </div>
     </div>
   }

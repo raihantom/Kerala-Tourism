@@ -1,12 +1,35 @@
-<div class="p-8">
-  <h1 class="text-3xl font-bold mb-6">Our Destinations</h1>
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-      <img class="w-full h-48 object-cover" src="/assets/placeholder.jpg" alt="Destination">
-      <div class="p-4">
-        <h3 class="font-semibold text-lg">Destination Name</h3>
-        <p class="text-gray-600 mt-2">A short and sweet description of the destination.</p>
-      </div>
+<div class="bg-white min-h-screen">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">Explore Kerala</h1>
+      <p class="mt-4 text-xl text-gray-600">Find your perfect getaway in God's Own Country.</p>
     </div>
+
+    <div class="flex justify-center flex-wrap gap-2 mb-10">
+      <button 
+        *ngFor="let category of categories"
+        (click)="filterByCategory(category)"
+        [class.bg-teal-600]="category === selectedCategory"
+        [class.text-white]="category === selectedCategory"
+        [class.bg-gray-200]="category !== selectedCategory"
+        [class.text-gray-700]="category !== selectedCategory"
+        class="px-5 py-2 rounded-full text-sm font-semibold transition-colors duration-300">
+        {{ category }}
+      </button>
     </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <a *ngFor="let dest of filteredDestinations" [routerLink]="['/destination', dest.id]" class="group block bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+        <div class="relative">
+          <img class="w-full h-80 object-cover" [src]="dest.imageUrl" [alt]="dest.name">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-0 left-0 p-6">
+            <h3 class="text-2xl font-bold text-white">{{ dest.name }}</h3>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
 </div>
