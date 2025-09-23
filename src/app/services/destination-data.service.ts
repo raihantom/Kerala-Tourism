@@ -6,6 +6,8 @@ import { map } from 'rxjs/operators';
 export interface Destination {
   id: string;
   name: string;
+  lat: number;
+  lon: number;
   category: string;
   imageUrl: string;
   description: string;

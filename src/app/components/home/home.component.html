@@ -11,7 +11,7 @@
 </div>
 
 <!-- Main Content Area -->
-<div class="bg-gray-50">
+<div class="bg-white">
 
   <!-- 2. Introduction to Kerala's Beauty -->
   <section class="py-16 px-6 md:px-12 text-center">
@@ -21,61 +21,97 @@
     </p>
   </section>
 
-  <!-- 3. Prime Locations to Visit -->
-  <section class="py-16 px-6 md:px-12 bg-white">
-    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Explore Prime Locations</h2>
+  <!-- 3. NEW: Exclusive Travel Deals Section -->
+   <div class="bg-slate-200">
+    <section class="py-16 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Exclusive Travel Deals</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <!-- Coupon Cards -->
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+              <h3 class="font-bold text-lg text-teal-600">50% Off First Booking</h3>
+              <p class="text-sm text-gray-600 mt-1">Your first adventure with us is half-price! Use this exclusive one-time offer.</p>
+              <div class="mt-4">
+                <span class="font-mono bg-gray-200 text-gray-800 px-3 py-1 rounded">FIRST50</span>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+              <h3 class="font-bold text-lg text-teal-600">15% Bank Offer</h3>
+              <p class="text-sm text-gray-600 mt-1">Get an additional 15% discount with select bank credit and debit cards.</p>
+              <div class="mt-4">
+                <span class="font-mono bg-gray-200 text-gray-800 px-3 py-1 rounded">BANK15</span>
+              </div>
+            </div>
+          </div>
+          <!-- Call to Action -->
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl font-bold text-gray-800">Ready to Save?</h3>
+            <p class="text-gray-600 mt-2 mb-6">Apply these coupons on our booking page and make your dream trip a reality for less.</p>
+            <a routerLink="/booking" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-md hover:bg-teal-700 transition-colors shadow-lg">
+              Book Now & Save
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+</div> 
+
+  <!-- 4. Prime Locations to Visit -->
+  <section class="py-16 px-6 md:px-12 bg-gray-800">
+    <h2 class="text-3xl font-bold text-white mb-8 text-center">Explore Prime Locations</h2>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
       
       <!-- Mountains -->
-      <a routerLink="/destinations" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+      <a routerLink="/destination/munnar" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
         <img src="assets/munnar.jpg" alt="Munnar Tea Plantations" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300">
         <div class="absolute inset-0 bg-opacity-40 flex items-center justify-center">
-          <h3 class="text-white text-xl font-bold">Mountains</h3>
+          <h3 class="text-white text-xl font-bold">Munnar</h3>
         </div>
       </a>
 
       <!-- Beaches -->
-      <a routerLink="/destinations" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+      <a routerLink="/destination/varkala" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
         <img src="assets/beach.jpg" alt="Varkala Beach" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300">
         <div class="absolute inset-0 bg-opacity-40 flex items-center justify-center">
-          <h3 class="text-white text-xl font-bold">Beaches</h3>
+          <h3 class="text-white text-xl font-bold">Varkala</h3>
         </div>
       </a>
 
       <!-- Cities -->
-      <a routerLink="/destinations" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+      <a routerLink="/destination/kochi" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
         <img src="assets/city.jpg" alt="Fort Kochi" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300">
         <div class="absolute inset-0 bg-opacity-40 flex items-center justify-center">
-          <h3 class="text-white text-xl font-bold">Cities</h3>
+          <h3 class="text-white text-xl font-bold">Kochi</h3>
         </div>
       </a>
 
       <!-- Nature & Wildlife -->
-      <a routerLink="/destinations" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+      <a routerLink="/destination/thekkady" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
         <img src="assets/nature.jpg" alt="Elephants in Kerala" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300">
         <div class="absolute inset-0 bg-opacity-40 flex items-center justify-center">
-          <h3 class="text-white text-xl font-bold">Nature</h3>
+          <h3 class="text-white text-xl font-bold">Thekkady</h3>
         </div>
       </a>
       
       <!-- Backwaters -->
-      <a routerLink="/destinations" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer col-span-2 md:col-span-1">
+      <a routerLink="/destination/alleppey" class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer col-span-2 md:col-span-1">
         <img src="assets/backwaters.jpg" alt="Alleppey Backwaters" class="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-300">
         <div class="absolute inset-0 bg-opacity-40 flex items-center justify-center">
-          <h3 class="text-white text-xl font-bold">Backwaters</h3>
+          <h3 class="text-white text-xl font-bold">Alleppey</h3>
         </div>
       </a>
 
     </div>
   </section>
 
-  <!-- 4. Culture and People Sections -->
+  <!-- 5. Culture and People Sections -->
   <section class="py-16 px-6 md:px-12">
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
       
       <!-- Culture of Kerala -->
       <div>
-        <h3 class="text-2xl font-bold text-gray-800 mb-3">The Vibrant Culture</h3>
+        <h3 class="text-2xl font-bold text-black mb-3">The Vibrant Culture</h3>
         <p class="text-gray-600 leading-relaxed">
           Kerala's culture is a rich tapestry woven with ancient traditions, classical arts, and colorful festivals. Witness the dramatic storytelling of Kathakali, the graceful Mohiniyattam dance, and the electrifying energy of the Thrissur Pooram festival. The state's heritage is a living, breathing entity that enchants every visitor.
         </p>
@@ -83,7 +119,7 @@
 
       <!-- People of Kerala -->
       <div>
-        <h3 class="text-2xl font-bold text-gray-800 mb-3">The Warm People</h3>
+        <h3 class="text-2xl font-bold text-black  mb-3">The Warm People</h3>
         <p class="text-gray-600 leading-relaxed">
           Known for their warmth and hospitality, the people of Kerala, or "Keralites," welcome visitors with open arms. Their lives are deeply connected to the land and its traditions. You'll find genuine smiles and a welcoming spirit, making your journey not just a trip, but a heartfelt experience.
         </p>
@@ -93,3 +129,4 @@
   </section>
 
 </div>
+

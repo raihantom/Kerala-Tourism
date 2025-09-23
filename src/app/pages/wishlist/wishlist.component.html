@@ -1,0 +1,48 @@
+
+<div class="relative min-h-screen bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/1658967/pexels-photo-1658967.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+  
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+
+  <!-- Content container-->
+  <div class="relative max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-extrabold text-white sm:text-5xl">My Wishlist</h1>
+      <p class="mt-4 text-xl text-gray-300">Your saved destinations for future adventures.</p>
+    </div>
+
+    <div *ngIf="(wishlist$ | async) as wishlist; else emptyWishlist">
+      <!-- checks if there are any items in the wishlist -->
+      <div *ngIf="wishlist.length > 0; else emptyWishlist" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        
+        <!-- Wishlist Card -->
+        <div *ngFor="let item of wishlist" class="group bg-white rounded-lg shadow-lg overflow-hidden">
+          <a [routerLink]="['/destination', item.id]" class="block">
+            <img [src]="item.imageUrl" [alt]="item.name" class="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-300">
+          </a>
+          <div class="p-4 flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-gray-800">{{ item.name }}</h3>
+              <p class="text-sm text-gray-600">{{ item.category }}</p>
+            </div>
+            <button (click)="removeFromWishlist(item.id)" title="Remove from wishlist" class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Empty Wishlist Message-->
+    <ng-template #emptyWishlist>
+      <div class="mt-16 text-center text-white">
+        <div class="inline-block bg-white/10 backdrop-blur-sm p-6 rounded-full border border-white/20">
+          <svg class="h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+        </div>
+        <h3 class="mt-4 text-lg font-medium">Your wishlist is empty</h3>
+        <p class="mt-1 text-sm text-gray-400">Start exploring and add destinations you'd love to visit.</p>
+        <a routerLink="/destinations" class="mt-6 inline-block bg-teal-600 text-white font-bold py-2 px-4 rounded-md hover:bg-teal-700 transition-colors">Explore Destinations</a>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

@@ -6,6 +6,7 @@ import { BookingComponent } from './components/booking/booking.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { SearchComponent } from './pages/search/search.component';
 import { LoginComponent } from './pages/login/login.component';
+import { WishlistComponent } from './pages/wishlist/wishlist.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -14,6 +15,8 @@ export const routes: Routes = [
   { path: 'contact', component: ContactComponent },
   { path: 'search', component: SearchComponent },
   { path: 'destination/:id', component: DestinationDetailComponent },
+  { path: 'booking/:id', component: BookingComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'wishlist', component: WishlistComponent },
   { path: '**', redirectTo: '', pathMatch: 'full' }
 ];

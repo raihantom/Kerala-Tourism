@@ -2,6 +2,8 @@
   {
     "id": "munnar",
     "name": "Munnar",
+    "lat": 10.0889,
+    "lon": 77.0595,
     "category": "Mountains",
     "imageUrl": "assets/munnar.jpg",
     "description": "Famous for its sprawling tea plantations, Munnar is a hill station that offers breathtaking views of misty mountains and lush green landscapes. It's a haven for nature lovers and a perfect escape from the hustle and bustle of city life.",
@@ -21,6 +23,8 @@
   {
     "id": "alleppey",
     "name": "Alleppey",
+    "lat": 9.4981,
+    "lon": 76.3388,
     "category": "Backwaters",
     "imageUrl": "assets/backwaters.jpg",
     "description": "Known as the 'Venice of the East', Alleppey is famous for its serene backwaters and houseboat cruises. Experience the tranquil network of canals, lagoons, and lakes that make up this unique ecosystem.",
@@ -40,6 +44,8 @@
   {
     "id": "kochi",
     "name": "Kochi",
+    "lat": 9.9312,
+    "lon": 76.2673,
     "category": "Cities",
     "imageUrl": "assets/kochi2.jpg",
     "description": "A vibrant city with a rich history, Kochi is a melting pot of cultures. Explore the colonial-era bungalows, ancient mosques, and the iconic Chinese fishing nets that dot its coastline.",
@@ -59,6 +65,8 @@
   {
     "id": "wayanad",
     "name": "Wayanad",
+    "lat": 11.6856,
+    "lon": 76.1319,
     "category": "Hills and Wildlife",
     "imageUrl": "assets/wayanad.jpg",
     "description": "Wayanad is a picturesque district known for its lush green hills, wildlife sanctuaries, and ancient ruins. It's an ideal destination for adventure enthusiasts and history buffs alike.",
@@ -78,6 +86,8 @@
   {
     "id": "kovalam",
     "name": "Kovalam",
+    "lat": 8.5241,
+    "lon": 76.9366,
     "category": "Beaches",
     "imageUrl": "assets/kovalam.jpg",
     "description": "Kovalam is a popular beach destination known for its crescent-shaped beaches and vibrant nightlife. It's a perfect spot for sunbathing, swimming, and enjoying water sports.",
@@ -97,6 +107,8 @@
   {
     "id": "thekkady",
     "name": "Thekkady",
+    "lat": 9.6033,
+    "lon": 77.1683,
     "category": "Wildlife and Nature",
     "imageUrl": "assets/thekkady.jpg",
     "description": "Thekkady is renowned for the Periyar Wildlife Sanctuary, where you can spot elephants, tigers, and various bird species. The area is also known for its spice plantations and scenic boat rides on Periyar Lake.",
@@ -116,6 +128,8 @@
   {
     "id": "varkala",
     "name": "Varkala",
+    "lat": 8.7371,
+    "lon": 76.7142,
     "category": "Beaches and Spirituality",
     "imageUrl": "assets/varkala.jpg",
     "description": "Varkala is a coastal town known for its stunning cliffs, pristine beaches, and the ancient Janardanaswamy Temple. It's a great place for relaxation, yoga, and enjoying the natural beauty of Kerala.",
@@ -135,6 +149,8 @@
   {
     "id": "kumarakom",
     "name": "Kumarakom",
+    "lat": 9.6155,
+    "lon": 76.4284,
     "category": "Backwaters and Bird Watching",
     "imageUrl": "assets/kumarakom.jpg",
     "description": "Kumarakom is a serene backwater destination known for its bird sanctuary and luxurious houseboats. It's an ideal spot for bird watchers and those looking to unwind amidst nature.",

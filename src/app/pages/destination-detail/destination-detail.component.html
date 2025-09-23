@@ -2,10 +2,24 @@
 <div *ngIf="destination$ | async as dest; else loading" class="bg-gray-50">
   <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
 
-    <!-- Header Section: Destination Name and Category -->
+    <!-- Header Section: Destination Name, Category, and the new Wishlist Button -->
     <div class="mb-12">
-      <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900">{{ dest.name }}</h1>
-      <p class="mt-2 text-xl text-gray-600">{{ dest.category }}</p>
+      <div class="flex justify-between items-start">
+        <div>
+          <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900">{{ dest.name }}</h1>
+          <p class="mt-2 text-xl text-gray-600">{{ dest.category }}</p>
+        </div>
+        
+        <!-- THIS IS THE NEW WISHLIST BUTTON -->
+        <button (click)="addToWishlist(dest)" title="Add to wishlist"
+                [class.text-red-500]="isInWishlist(dest.id)" 
+                [class.text-gray-400]="!isInWishlist(dest.id)" 
+                class="p-2 rounded-full hover:bg-gray-100 transition-colors duration-300">
+          <svg class="h-8 w-8" [class.fill-current]="isInWishlist(dest.id)" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Main Content Grid -->
@@ -40,7 +54,17 @@
                 <p>{{ dest.bestTimeToVisit }}</p>
               </div>
             </div>
-            <a routerLink="/booking" class="mt-6 block w-full bg-teal-600 text-white text-center font-bold py-3 px-4 rounded-lg shadow-md hover:bg-teal-700 transition-colors duration-300">
+            <div *ngIf="weather$ | async as weather" class="border-t pt-4">
+              <p class="font-semibold text-gray-700 mb-2">Current Weather in {{ weather.name }}</p>
+              <div class="flex items-center">
+                <img [src]="'https://openweathermap.org/img/wn/' + weather.weather[0].icon + '@2x.png'" alt="Weather icon" class="h-12 w-12 -ml-2">
+                <div class="ml-2">
+                  <p class="text-2xl font-bold text-gray-800">{{ weather.main.temp | number:'1.0-0' }}°C</p>
+                  <p class="text-sm text-gray-600 capitalize">{{ weather.weather[0].description }}</p>
+                </div>
+              </div>
+            </div>
+            <a [routerLink]="['/booking', dest.id]" class="mt-6 block w-full bg-teal-600 text-white text-center font-bold py-3 px-4 rounded-lg shadow-md hover:bg-teal-700 transition-colors duration-300">
               Book This Package
             </a>
           </div>

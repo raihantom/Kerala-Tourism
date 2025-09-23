@@ -1,38 +1,65 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { SignupComponent } from "../signup/signup.component";
-import { ForgotPasswordComponent } from "../forgot-password/forgot-password.component";
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule ,ReactiveFormsModule, SignupComponent, ForgotPasswordComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrls: []
 })
-export class LoginComponent { 
-  currentView: 'login' | 'signup' | 'forgot' = 'login';
+export class LoginComponent implements OnInit {
+  activeView: 'login' | 'signup' | 'forgot' = 'login';
+  
+  loginForm!: FormGroup;
+  signupForm!: FormGroup;
+  submitted = false;
 
-  loginForm: ReturnType<FormBuilder['group']>;
+  constructor(
+    private formBuilder: FormBuilder,
+    private authService: AuthService 
+  ) {}
 
-  constructor(private fb: FormBuilder) {
-    this.loginForm = this.fb.group({
-      emailOrPhone: ['', [Validators.required]],
+  ngOnInit(): void {
+    this.loginForm = this.formBuilder.group({
+      email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required]
+    });
+
+    this.signupForm = this.formBuilder.group({
+      fullName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
-  
-  setView(view: 'login' | 'signup' | 'forgot') {                // to switch between views
-    this.currentView = view;
+  get lf() { return this.loginForm.controls; }
+  get sf() { return this.signupForm.controls; }
+
+  onLoginSubmit(): void {
+    this.submitted = true;
+    if (this.loginForm.invalid) {
+      return;
+    }
+    this.authService.login(this.lf['email'].value);
   }
 
-  onLoginSubmit() {
-    if (this.loginForm.valid) {
-      console.log('Login form submitted:', this.loginForm.value);
+  onSignupSubmit(): void {
+    this.submitted = true;
+    if (this.signupForm.invalid) {
+      return;
     }
+    this.authService.signup({
+      fullName: this.sf['fullName'].value,
+      email: this.sf['email'].value
+    });
+  }
+  
+  setView(view: 'login' | 'signup' | 'forgot'): void {
+    this.activeView = view;
+    this.submitted = false; 
   }
 }
 

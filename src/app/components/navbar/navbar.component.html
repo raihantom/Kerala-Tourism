@@ -1,13 +1,15 @@
-<nav class="bg-gray-800 shadow-md w-full relative z-20">
+<!-- Main Nav Container -->
+<nav class="bg-gray-800 shadow-md w-full relative z-30">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
     
+    <!-- Left Side: Logo -->
     <div class="flex-shrink-0">
       <a routerLink="/" class="flex items-center">
         <img class="h-16 w-auto" src="assets/logo2.png" alt="Tourizio Logo">
-        <span class="ml-2 font-bold text-xl text-white">Tourizio</span>
       </a>
     </div>
 
+    <!-- Center: Animated Desktop Navigation (Hidden on mobile) -->
     <div class="hidden sm:flex nav-container">
       <div class="link-container">
         <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="btn">Home</a>
@@ -17,37 +19,75 @@
       </div>
     </div>
 
-    <div class="hidden sm:flex sm:items-center sm:space-x-4">
-      <a routerLink="/search" class="p-2 rounded-full text-gray-400 hover:text-white focus:outline-none">
-        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-      </a>
-      <button class="p-2 rounded-full text-gray-400 hover:text-white focus:outline-none">
-        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
-      </button>
-      <a routerLink="/login" class="text-white bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
+    <!-- Right side: Icons & Auth (Hidden on mobile) -->
+    <div class="hidden sm:flex items-center space-x-4">
+      <a routerLink="/search" class="p-2 rounded-full text-gray-400 hover:text-white" title="Search"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></a>
+      <a routerLink="/wishlist" class="p-2 rounded-full text-gray-400 hover:text-white" title="My Wishlist"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+      
+      <!-- DYNAMIC AUTH SECTION for Desktop -->
+      <div *ngIf="currentUser$ | async as user; else showLogin">
+        <div class="relative">
+          <!-- User Avatar Button -->
+          <button (click)="toggleUserDropdown()" class="flex items-center justify-center h-10 w-10 rounded-full bg-teal-600 text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+            {{ user.fullName.charAt(0).toUpperCase() }}
+          </button>
+          <!-- User Dropdown Panel -->
+          <div *ngIf="isUserDropdownOpen" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-40">
+            <div class="py-1">
+              <div class="px-4 py-2 text-sm text-gray-700 border-b">
+                Signed in as<br>
+                <span class="font-medium">{{ user.fullName }}</span>
+              </div>
+              <a href="#" (click)="$event.preventDefault(); logout()" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- This template is shown if the user is logged out -->
+      <ng-template #showLogin>
+        <a routerLink="/login" class="text-white bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
+      </ng-template>
     </div>
 
-    <div class="-mr-2 flex items-center sm:hidden">
-      <button (click)="toggleMobileMenu()" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
-        <span class="sr-only">Open main menu</span>
-        @if (!isMobileMenuOpen) {
-          <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-        } @else {
-          <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-        }
+    <!-- Mobile Menu Button (Visible ONLY on mobile) -->
+    <div class="flex items-center sm:hidden">
+      <button (click)="toggleMobileMenu()" class="p-2 rounded-md text-gray-400 hover:text-white">
+         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path *ngIf="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <path *ngIf="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </button>
     </div>
   </div>
 
-  @if (isMobileMenuOpen) {
-    <div class="sm:hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1">
-        <a routerLink="/" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
-        <a routerLink="/destinations" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Places to Go</a>
-        <a routerLink="/booking" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Book a Tour</a>
-        <a routerLink="/contact" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
-        <a routerLink="/login" class="bg-teal-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center mt-2">Login</a>
+  <!-- Mobile Menu Panel -->
+  <div *ngIf="isMobileMenuOpen" class="sm:hidden">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <a routerLink="/" (click)="closeMobileMenu()" class="text-gray-300 hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+      <a routerLink="/destinations" (click)="closeMobileMenu()" class="text-gray-300 hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">Places to Go</a>
+      <a routerLink="/booking" (click)="closeMobileMenu()" class="text-gray-300 hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">Book a Tour</a>
+      <a routerLink="/contact" (click)="closeMobileMenu()" class="text-gray-300 hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+      <a routerLink="/wishlist" (click)="closeMobileMenu()" class="text-gray-300 hover:bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">My Wishlist</a>
+
+      <!-- DYNAMIC AUTH SECTION for Mobile -->
+      <div class="border-t border-gray-700 mt-3 pt-3">
+        <div *ngIf="currentUser$ | async as user; else showMobileLogin">
+           <div class="flex items-center px-3 py-2">
+              <div class="flex items-center justify-center h-10 w-10 rounded-full bg-teal-600 text-white font-bold text-lg">
+                {{ user.fullName.charAt(0).toUpperCase() }}
+              </div>
+              <div class="ml-3">
+                <p class="text-base font-medium text-white">{{ user.fullName }}</p>
+                <p class="text-sm font-medium text-gray-400">{{ user.email }}</p>
+              </div>
+           </div>
+           <a href="#" (click)="$event.preventDefault(); logout()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">Sign out</a>
+        </div>
+        <ng-template #showMobileLogin>
+          <a routerLink="/login" (click)="closeMobileMenu()" class="bg-teal-600 text-white block px-3 py-2 rounded-md text-base font-medium text-center">Login</a>
+        </ng-template>
       </div>
     </div>
-  }
+  </div>
 </nav>
+
