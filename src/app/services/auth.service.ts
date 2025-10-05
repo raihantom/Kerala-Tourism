@@ -15,6 +15,8 @@ export class AuthService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$: Observable<User | null> = this.currentUserSubject.asObservable();
 
+  public redirectUrl: string | null = null;
+
   constructor(private router: Router) {
     const savedUser = localStorage.getItem('tourizio-user');             // check if a user is saved in localStorage
     if (savedUser) {

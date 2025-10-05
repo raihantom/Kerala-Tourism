@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable, switchMap } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { DestinationDataService,Destination } from '../../services/destination-data.service';
@@ -21,6 +21,7 @@ export class DestinationDetailComponent {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private destinationService: DestinationDataService
     ,private wishlistService: WishlistService
     ,private notificationService: NotificationService
@@ -41,8 +42,16 @@ export class DestinationDetailComponent {
     );
   }
    addToWishlist(destination: Destination): void {
-    this.wishlistService.addToWishlist(destination);
-    this.notificationService.show(`${destination.name} added to wishlist!`);
+    // Check if user exists in local storage
+    const userIsLoggedIn = !!localStorage.getItem('tourizio-user');
+
+    if (userIsLoggedIn) {
+      this.wishlistService.addToWishlist(destination);
+      this.notificationService.show(`${destination.name} added to wishlist!`);
+    } else {
+      this.notificationService.show('Please log in to add items to your wishlist.');
+      this.router.navigate(['/login']);
+    }
   }
   isInWishlist(destinationId: string): boolean {
     return this.wishlistService.isInWishlist(destinationId);
