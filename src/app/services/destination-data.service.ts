@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 export interface Destination {
   id: string;
@@ -21,17 +20,15 @@ export interface Destination {
 })
 export class DestinationDataService {
 
-  private dataUrl = 'assets/data/kerala-destinations-details.json';
+  private apiUrl = 'http://localhost:3000/api/destinations';
 
   constructor(private http: HttpClient) { }
 
-  getDestinations(): Observable<any[]> {                 
-    return this.http.get<any[]>(this.dataUrl);
+  getDestinations(): Observable<Destination[]> {                 
+    return this.http.get<Destination[]>(this.apiUrl);
   }
 
-  getDestinationById(id: string): Observable<any | undefined> {                   
-    return this.getDestinations().pipe(
-      map(destinations => destinations.find(dest => dest.id === id))
-    );
+  getDestinationById(id: string): Observable<Destination> {
+    return this.http.get<Destination>(`${this.apiUrl}/${id}`);
   }
 }

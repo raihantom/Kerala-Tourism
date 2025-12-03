@@ -1,59 +1,58 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { Router } from '@angular/router';
-
-export interface User {
-  fullName: string;
-  email: string;
-}
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  
-  private currentUserSubject = new BehaviorSubject<User | null>(null);
-  public currentUser$: Observable<User | null> = this.currentUserSubject.asObservable();
-
+  private apiUrl = 'http://localhost:3000/api';
   public redirectUrl: string | null = null;
 
-  constructor(private router: Router) {
-    const savedUser = localStorage.getItem('tourizio-user');             // check if a user is saved in localStorage
+  private currentUserSubject = new BehaviorSubject<any>(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
+
+  constructor(private http: HttpClient) {
+    // Restore user from localStorage on refresh
+    const savedUser = localStorage.getItem('currentUser');
     if (savedUser) {
       this.currentUserSubject.next(JSON.parse(savedUser));
     }
   }
 
-  public get currentUserValue(): User | null {
-    return this.currentUserSubject.getValue();
-  }
-
-  
-  signup(user: User): void {
-    localStorage.setItem('tourizio-user', JSON.stringify(user));
-    this.currentUserSubject.next(user);
-    this.router.navigate(['/']); 
-  }
-
-  
-  login(email: string): void {
-    const savedUser = localStorage.getItem('tourizio-user');
-    let user: User;
-    if (savedUser && JSON.parse(savedUser).email === email) {
-      user = JSON.parse(savedUser);
-    } else {
-      user = { fullName: 'Traveler', email: email };
+  // ✅ HELPER: Normalize the ID (handle _id vs id)
+  private setUser(user: any) {
+    if (user) {
+      // Ensure 'id' exists even if MongoDB sent '_id'
+      user.id = user._id || user.id; 
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      this.currentUserSubject.next(user);
     }
-    
-    localStorage.setItem('tourizio-user', JSON.stringify(user));
-    this.currentUserSubject.next(user);
-    this.router.navigate(['/']);
   }
 
-  
-  logout(): void {
-    localStorage.removeItem('tourizio-user');
+  login(credentials: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/auth/login`, credentials).pipe(
+      tap((response: any) => {
+        this.setUser(response.user); // Use helper
+      })
+    );
+  }
+
+  signup(userData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/auth/signup`, userData).pipe(
+      tap((response: any) => {
+        this.setUser(response.user); // Use helper
+      })
+    );
+  }
+
+  logout() {
+    localStorage.removeItem('currentUser');
     this.currentUserSubject.next(null);
-    this.router.navigate(['/login']); 
+    this.redirectUrl = null;
+  }
+
+  get currentUserValue() {
+    return this.currentUserSubject.value;
   }
 }

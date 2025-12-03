@@ -1,0 +1,170 @@
+[
+  {
+    "id": "munnar",
+    "name": "Munnar",
+    "lat": 10.0889,
+    "lon": 77.0595,
+    "category": "Mountains",
+    "imageUrl": "http://localhost:3000/images/munnar.jpg",
+    "description": "Famous for its sprawling tea plantations, Munnar is a hill station that offers breathtaking views of misty mountains and lush green landscapes. It's a haven for nature lovers and a perfect escape from the hustle and bustle of city life.",
+    "bestTimeToVisit": "September to March",
+    "gallery": [
+      "http://localhost:3000/images/munnar-gallery-1.jpg",
+      "http://localhost:3000/images/munnar-gallery-2.jpg",
+      "http://localhost:3000/images/munnar-gallery-3.jpg"
+    ],
+    "activities": [
+      "Tea Plantation Tours",
+      "Trekking to Anamudi Peak",
+      "Visiting Eravikulam National Park",
+      "Boating in Mattupetty Dam"
+    ]
+  },
+  {
+    "id": "alleppey",
+    "name": "Alleppey",
+    "lat": 9.4981,
+    "lon": 76.3388,
+    "category": "Backwaters",
+    "imageUrl": "http://localhost:3000/images/backwaters.jpg",
+    "description": "Known as the 'Venice of the East', Alleppey is famous for its serene backwaters and houseboat cruises. Experience the tranquil network of canals, lagoons, and lakes that make up this unique ecosystem.",
+    "bestTimeToVisit": "November to February",
+    "gallery": [
+        "http://localhost:3000/images/alleppey-gallery-1.jpg",
+        "http://localhost:3000/images/alleppey-gallery-2.jpg",
+        "http://localhost:3000/images/alleppey-gallery-3.jpg"
+    ],
+    "activities": [
+      "Houseboat Cruise",
+      "Kayaking in the Backwaters",
+      "Visiting Marari Beach",
+      "Watching the Snake Boat Race"
+    ]
+  },
+  {
+    "id": "kochi",
+    "name": "Kochi",
+    "lat": 9.9312,
+    "lon": 76.2673,
+    "category": "Cities",
+    "imageUrl": "http://localhost:3000/images/kochi2.jpg",
+    "description": "A vibrant city with a rich history, Kochi is a melting pot of cultures. Explore the colonial-era bungalows, ancient mosques, and the iconic Chinese fishing nets that dot its coastline.",
+    "bestTimeToVisit": "October to February",
+     "gallery": [
+        "http://localhost:3000/images/kochi-gallery-1.jpg",
+        "http://localhost:3000/images/kochi-gallery-2.jpg",
+        "http://localhost:3000/images/kochi-gallery-3.jpg"
+    ],
+    "activities": [
+      "Exploring Fort Kochi",
+      "Visiting the Mattancherry Palace",
+      "Watching a Kathakali Performance",
+      "Strolling through Jew Town"
+    ]
+  },
+  {
+    "id": "wayanad",
+    "name": "Wayanad",
+    "lat": 11.6856,
+    "lon": 76.1319,
+    "category": "Hills and Wildlife",
+    "imageUrl": "http://localhost:3000/images/wayanad.jpg",
+    "description": "Wayanad is a picturesque district known for its lush green hills, wildlife sanctuaries, and ancient ruins. It's an ideal destination for adventure enthusiasts and history buffs alike.",
+    "bestTimeToVisit": "October to May",
+    "gallery": [
+        "http://localhost:3000/images/wayanad-gallery-1.jpg",
+        "http://localhost:3000/images/wayanad-gallery-2.jpg",
+        "http://localhost:3000/images/wayanad-gallery-3.jpg"
+    ],
+    "activities": [
+      "Trekking to Chembra Peak",
+      "Exploring Edakkal Caves",
+      "Visiting Wayanad Wildlife Sanctuary",
+      "Enjoying the Meenmutty Waterfalls"
+    ]
+  },
+  {
+    "id": "kovalam",
+    "name": "Kovalam",
+    "lat": 8.5241,
+    "lon": 76.9366,
+    "category": "Beaches",
+    "imageUrl": "http://localhost:3000/images/kovalam.jpg",
+    "description": "Kovalam is a popular beach destination known for its crescent-shaped beaches and vibrant nightlife. It's a perfect spot for sunbathing, swimming, and enjoying water sports.",
+    "bestTimeToVisit": "November to February",
+    "gallery": [
+        "http://localhost:3000/images/kovalam-gallery-1.jpg",
+        "http://localhost:3000/images/kovalam-gallery-2.jpg",
+        "http://localhost:3000/images/kovalam-gallery-3.jpg"
+    ],
+    "activities": [
+      "Relaxing on Lighthouse Beach",
+      "Surfing and Water Sports",
+      "Visiting the Vizhinjam Marine Aquarium",
+      "Exploring the Local Markets"
+    ]
+  },
+  {
+    "id": "thekkady",
+    "name": "Thekkady",
+    "lat": 9.6033,
+    "lon": 77.1683,
+    "category": "Wildlife and Nature",
+    "imageUrl": "http://localhost:3000/images/thekkady.jpg",
+    "description": "Thekkady is renowned for the Periyar Wildlife Sanctuary, where you can spot elephants, tigers, and various bird species. The area is also known for its spice plantations and scenic boat rides on Periyar Lake.",
+    "bestTimeToVisit": "September to March",
+    "gallery": [
+        "http://localhost:3000/images/thekkady-gallery-1.jpg",
+        "http://localhost:3000/images/thekkady-gallery-2.jpg",
+        "http://localhost:3000/images/thekkady-gallery-3.jpg"
+    ],
+    "activities": [
+      "Boat Safari in Periyar Wildlife Sanctuary",
+      "Visiting Spice Plantations",
+      "Trekking in the Western Ghats",
+      "Exploring the Local Markets"
+    ]
+  },
+  {
+    "id": "varkala",
+    "name": "Varkala",
+    "lat": 8.7371,
+    "lon": 76.7142,
+    "category": "Beaches and Spirituality",
+    "imageUrl": "http://localhost:3000/images/varkala.jpg",
+    "description": "Varkala is a coastal town known for its stunning cliffs, pristine beaches, and the ancient Janardanaswamy Temple. It's a great place for relaxation, yoga, and enjoying the natural beauty of Kerala.",
+    "bestTimeToVisit": "November to March",
+    "gallery": [
+        "http://localhost:3000/images/varkala-gallery-1.jpg",
+        "http://localhost:3000/images/varkala-gallery-2.jpg",
+        "http://localhost:3000/images/varkala-gallery-3.jpg"
+    ],
+    "activities": [
+      "Relaxing on Varkala Beach",
+      "Visiting Janardanaswamy Temple",
+      "Practicing Yoga and Meditation",
+      "Exploring the Cliffside Cafes"
+    ]
+  },
+  {
+    "id": "kumarakom",
+    "name": "Kumarakom",
+    "lat": 9.6155,
+    "lon": 76.4284,
+    "category": "Backwaters and Bird Watching",
+    "imageUrl": "http://localhost:3000/images/kumarakom.jpg",
+    "description": "Kumarakom is a serene backwater destination known for its bird sanctuary and luxurious houseboats. It's an ideal spot for bird watchers and those looking to unwind amidst nature.",
+    "bestTimeToVisit": "November to February",
+    "gallery": [
+        "http://localhost:3000/images/kumarakom-gallery-1.jpg",
+        "http://localhost:3000/images/kumarakom-gallery-2.jpg",
+        "http://localhost:3000/images/kumarakom-gallery-3.jpg"
+    ],
+    "activities": [
+      "Bird Watching at Kumarakom Bird Sanctuary",
+      "Houseboat Cruises on Vembanad Lake",
+      "Fishing and Canoeing",
+      "Exploring the Local Villages"
+    ]
+  }
+]

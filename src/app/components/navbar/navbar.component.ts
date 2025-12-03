@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService, User } from '../../services/auth.service';
+import { AuthService} from '../../services/auth.service';
 import { Observable } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -12,14 +13,20 @@ import { Observable } from 'rxjs';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent {
-  currentUser$: Observable<User | null>;
+  user: any = null;
   isMobileMenuOpen = false;
   isUserDropdownOpen = false;
 
-  constructor(private authService: AuthService) {
-    // In the constructor, we subscribe to the currentUser$ observable from our AuthService.
-    this.currentUser$ = this.authService.currentUser$;
+  constructor(public authService: AuthService) {} // ✅ FIX 2: Inject AuthService
+
+  ngOnInit(): void {
+    // ✅ FIX 3: Subscribe to the user state
+    // This updates the navbar automatically when you login/logout
+    this.authService.currentUser$.subscribe(userData => {
+      this.user = userData;
+    });
   }
+
   toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }

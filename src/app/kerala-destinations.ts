@@ -12,7 +12,7 @@ export const KERALA_DESTINATIONS: Destination[] = [
     id: 'munnar',
     name: 'Munnar',
     category: 'Mountain',
-    imageUrl: 'assets/munnar.jpg'
+    imageUrl: 'http://localhost:3000/images/munnar.jpg'
   },
   {
     id: 'varkala',
@@ -24,7 +24,7 @@ export const KERALA_DESTINATIONS: Destination[] = [
     id: 'kochi',
     name: 'Kochi',
     category: 'City',
-    imageUrl: 'assets/kochi1.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
+    imageUrl: 'http://localhost:3000/images/kochi1.jpg'
   },
   {
     id: 'thekkady',
@@ -36,7 +36,7 @@ export const KERALA_DESTINATIONS: Destination[] = [
     id: 'alleppey',
     name: 'Alleppey',
     category: 'Backwaters',
-    imageUrl: 'assets/backwaters.jpg'
+    imageUrl: 'http://localhost:3000/images/backwaters.jpg'
   },
   {
     id: 'kovalam',

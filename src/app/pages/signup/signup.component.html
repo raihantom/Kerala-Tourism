@@ -1,30 +1,105 @@
-<div>
-  <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create a new account</h2>
-</div>
-<!-- Signup Form -->
-<form class="mt-8 space-y-6" [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()">
-  <div class="rounded-md shadow-sm -space-y-px">
-    <div>
-      <input formControlName="fullName" type="text" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Full Name">
+<!-- Main Container with Shared Background Image -->
+<div class="min-h-screen flex items-center justify-center bg-cover bg-center relative" 
+     style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop');">
+  
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm"></div>
+
+  <!-- Signup Card -->
+  <div class="relative z-10 bg-white/95 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/40 transform transition-all duration-300 hover:scale-[1.01]">
+    
+    <!-- Logo / Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-extrabold text-blue-900 tracking-tight">Join Tourizio</h1>
+      <p class="text-sm text-gray-500 mt-2">Start your journey with us today.</p>
     </div>
-    <div>
-      <input formControlName="email" type="email" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Email address">
+
+    <!-- Error Banner -->
+    <div *ngIf="errorMessage" class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded mb-6 text-sm animate-pulse">
+      <div class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <p>{{ errorMessage }}</p>
+      </div>
     </div>
-    <div>
-      <input formControlName="password" type="password" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Password">
-    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="space-y-5">
+      
+      <!-- Name Field -->
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2 ml-1" for="name">Full Name</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </div>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name"
+            class="pl-10 w-full bg-gray-50 text-gray-900 border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+            placeholder="John Doe">
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2 ml-1" for="email">Email Address</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path></svg>
+          </div>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            class="pl-10 w-full bg-gray-50 text-gray-900 border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+            placeholder="you@example.com">
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2 ml-1" for="password">Password</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <input 
+            type="password" 
+            id="password" 
+            formControlName="password"
+            class="pl-10 w-full bg-gray-50 text-gray-900 border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+            placeholder="••••••••">
+        </div>
+        <p class="text-xs text-gray-500 mt-1 ml-1">Must be at least 6 characters.</p>
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        [disabled]="signupForm.invalid || loading"
+        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-4 rounded-lg shadow-lg transform transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed mt-4">
+        
+        <span *ngIf="!loading">Create Account</span>
+        
+        <span *ngIf="loading" class="flex items-center justify-center">
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Creating Account...
+        </span>
+      </button>
+
+      <!-- Footer / Link to Login -->
+      <div class="text-center mt-6 pt-4 border-t border-gray-200">
+        <p class="text-sm text-gray-600">
+          Already have an account? 
+          <a routerLink="/login" class="text-blue-600 hover:text-blue-800 font-bold transition duration-200 cursor-pointer">
+            Sign In here
+          </a>
+        </p>
+      </div>
+
+    </form>
   </div>
-  <div>
-    <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500">
-      Create Account
-    </button>
-  </div>
-</form>
-<!-- Switch to Login -->
-<div class="text-center mt-4 text-sm">
-  <p>Already have an account? 
-    <a href="#" (click)="switchToLogin(); $event.preventDefault()" class="font-medium text-teal-600 hover:text-teal-500">
-      Sign in
-    </a>
-  </p>
 </div>

@@ -4,6 +4,8 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { Observable, Subscription } from 'rxjs';
 import { Destination, DestinationDataService } from '../../services/destination-data.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { UserInteractionService } from '../../services/user-interaction';
+import { AuthService } from '../../services/auth.service';
 
 // This declares the global jsPDF object so TypeScript knows about it.
 // It's available because we added the script tag in index.html.
@@ -21,6 +23,8 @@ export class BookingComponent implements OnInit, OnDestroy {
   destinations$!: Observable<Destination[]>;
   submitted = false;
   bookingSuccess = false;
+
+  selectedDestinationId: string | null = null; 
   
   // Data for packages, coupons, and pricing
   packages = [
@@ -42,12 +46,17 @@ export class BookingComponent implements OnInit, OnDestroy {
   constructor(
     private formBuilder: FormBuilder,
     private destinationService: DestinationDataService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private interactionService: UserInteractionService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     this.destinations$ = this.destinationService.getDestinations();
-
+    this.route.queryParams.subscribe(params => {
+      this.selectedDestinationId = params['destinationId'] || 'General Booking';
+      console.log('Booking for:', this.selectedDestinationId);
+    });
     this.bookingForm = this.formBuilder.group({
       destination: ['', Validators.required],
       tourDate: ['', Validators.required],
@@ -93,21 +102,48 @@ export class BookingComponent implements OnInit, OnDestroy {
   // Convenience getter for easy access to form fields in the template
   get f() { return this.bookingForm.controls; }
 
-  onSubmit(): void {
-    this.submitted = true;
-    this.bookingForm.controls['destination'].enable(); // Re-enable to include in form value
-    
-    if (this.bookingForm.invalid) {
-      // If the destination was pre-filled, disable it again after the failed check
-      if (this.route.snapshot.paramMap.get('id')) {
-        this.bookingForm.controls['destination'].disable();
+  onSubmit() {
+    if (this.bookingForm.valid) {
+      const currentUser = this.authService.currentUserValue;
+
+      if (!currentUser) {
+        alert('Please login to book a package');
+        return;
       }
-      return;
+
+      // ✅ DEBUG: Log the user object to see what's inside
+      console.log('Full User Object:', currentUser);
+
+      // ✅ ROBUST FIX: Check for 'id' OR '_id'
+      const userIdToSave = currentUser.id || currentUser._id;
+
+      if (!userIdToSave) {
+        alert('Error: User ID not found. Please logout and login again.');
+        return;
+      }
+
+      const bookingData = {
+        ...this.bookingForm.value,
+        destinationId: this.selectedDestinationId,
+        totalPrice: this.totalPrice,
+        status: 'Confirmed',
+        userId: userIdToSave // ✅ Sending the robust ID
+      };
+
+      this.interactionService.saveBooking(bookingData).subscribe({
+        next: (response) => {
+          console.log('Booking Saved:', response);
+          alert('Booking Confirmed!');
+          this.bookingForm.reset();
+        },
+        error: (error) => {
+          console.error('Error:', error);
+          alert('Failed to save booking.');
+        }
+      });
+    } else {
+      this.bookingForm.markAllAsTouched();
     }
-    
-    console.log('Final Booking Submitted:', { ...this.bookingForm.value, finalPrice: this.finalPrice });
-    this.bookingSuccess = true;
-    this.ngOnDestroy(); // Unsubscribe from listeners on success
   }
 
   // Generates and triggers the download of the booking confirmation PDF

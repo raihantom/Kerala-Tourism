@@ -1,34 +1,59 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router'; // ✅ Required for routing
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './signup.component.html',
+  // ✅ Import RouterModule so the "Sign In" link works
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  templateUrl: './signup.component.html'
 })
 export class SignupComponent {
-  @Output() viewChange = new EventEmitter<string>();
+  signupForm: FormGroup;
+  errorMessage: string = '';
+  loading: boolean = false;
 
-  signupForm: any;
-
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
+    // Define the form structure with validators
     this.signupForm = this.fb.group({
-      fullName: ['', Validators.required],
+      name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
-  onSignupSubmit() {
+  onSubmit() {
     if (this.signupForm.valid) {
-      console.log('Sign up form submitted:', this.signupForm.value);         // handle sign-up logic here
-      this.viewChange.emit('login');
-    }
-  }
+      this.loading = true;
+      this.errorMessage = '';
 
-  switchToLogin() {
-    this.viewChange.emit('login');
+      // Call API Signup
+      this.authService.signup(this.signupForm.value).subscribe({
+        next: (response) => {
+          console.log('Signup Success:', response);
+          this.loading = false;
+          
+          // ✅ Navigate to Home immediately after signup
+          // (The AuthService handles storing the token/user automatically)
+          this.router.navigate(['/']); 
+        },
+        error: (err) => {
+          console.error('Signup Error:', err);
+          this.loading = false;
+          
+          // Display specific error from backend (e.g., "Email already exists")
+          this.errorMessage = err.error?.message || 'Registration failed. Please try again.';
+        }
+      });
+    } else {
+      this.signupForm.markAllAsTouched(); // Trigger validation errors in UI
+    }
   }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { UserInteractionService } from '../../services/user-interaction';
 
 @Component({
   selector: 'app-contact',
@@ -15,7 +16,9 @@ export class ContactComponent implements OnInit {
   submitted = false;
   messageSent = false;
 
-  constructor(private formBuilder: FormBuilder) { }
+  constructor(private formBuilder: FormBuilder,
+    private interactionService: UserInteractionService
+  ) { }
 
   ngOnInit(): void {
     this.contactForm = this.formBuilder.group({
@@ -28,22 +31,20 @@ export class ContactComponent implements OnInit {
 
   get f() { return this.contactForm.controls; }
 
-  onSubmit(): void {
-    this.submitted = true;
+  onSubmit() {
+    if (this.contactForm.valid) {
+      
+      this.interactionService.submitGrievance(this.contactForm.value).subscribe({
+        next: (res) => {
+          alert('Thank you! Your feedback has been recorded in our database.');
+          this.contactForm.reset(); // Clear the form
+        },
+        error: (err) => {
+          console.error(err);
+          alert('Failed to send message.');
+        }
+      });
 
-    if (this.contactForm.invalid) {
-      return;
     }
-
-    // Mock submission - in a real app, you would send this to a server
-    console.log('Contact Form Submitted:', this.contactForm.value);
-    this.messageSent = true;
-
-    // Hide the success message after 5 seconds
-    setTimeout(() => {
-      this.messageSent = false;
-      this.submitted = false;
-      this.contactForm.reset({ subject: 'General Enquiry' });
-    }, 5000);
   }
 }

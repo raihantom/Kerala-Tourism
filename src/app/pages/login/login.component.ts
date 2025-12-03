@@ -1,65 +1,56 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router'; // ✅ Required for routing
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './login.component.html',
-  styleUrls: []
+  // ✅ Import RouterModule so the "Sign Up" link works
+  imports: [CommonModule, ReactiveFormsModule, RouterModule], 
+  templateUrl: './login.component.html'
 })
-export class LoginComponent implements OnInit {
-  activeView: 'login' | 'signup' | 'forgot' = 'login';
-  
-  loginForm!: FormGroup;
-  signupForm!: FormGroup;
-  submitted = false;
+export class LoginComponent {
+  loginForm: FormGroup;
+  errorMessage: string = '';
+  loading: boolean = false;
 
   constructor(
-    private formBuilder: FormBuilder,
-    private authService: AuthService 
-  ) {}
-
-  ngOnInit(): void {
-    this.loginForm = this.formBuilder.group({
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
+    this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required]
     });
-
-    this.signupForm = this.formBuilder.group({
-      fullName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
   }
 
-  get lf() { return this.loginForm.controls; }
-  get sf() { return this.signupForm.controls; }
+  onSubmit() {
+    if (this.loginForm.valid) {
+      this.loading = true;
+      this.errorMessage = '';
 
-  onLoginSubmit(): void {
-    this.submitted = true;
-    if (this.loginForm.invalid) {
-      return;
+      // Call API Login
+      this.authService.login(this.loginForm.value).subscribe({
+        next: (response) => {
+          console.log('Login Success:', response);
+          this.loading = false;
+          
+          // Redirect to the page they were trying to visit, or Home
+          const redirect = this.authService.redirectUrl ? this.authService.redirectUrl : '/';
+          this.router.navigate([redirect]);
+        },
+        error: (err) => {
+          console.error('Login Error:', err);
+          this.loading = false;
+          // Display error from backend (e.g. "User not found") or fallback
+          this.errorMessage = err.error?.message || 'Invalid email or password. Please try again.';
+        }
+      });
+    } else {
+      this.loginForm.markAllAsTouched(); // Trigger validation errors in UI
     }
-    this.authService.login(this.lf['email'].value);
-  }
-
-  onSignupSubmit(): void {
-    this.submitted = true;
-    if (this.signupForm.invalid) {
-      return;
-    }
-    this.authService.signup({
-      fullName: this.sf['fullName'].value,
-      email: this.sf['email'].value
-    });
-  }
-  
-  setView(view: 'login' | 'signup' | 'forgot'): void {
-    this.activeView = view;
-    this.submitted = false; 
   }
 }
-
